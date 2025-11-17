@@ -1,0 +1,102 @@
+[gd_scene load_steps=9 format=2]
+
+[ext_resource path="res://Sprites/World Tiles/Floor gray.png" type="Texture" id=1]
+[ext_resource path="res://Ubuntu/Ubuntu-Bold.ttf" type="DynamicFontData" id=2]
+[ext_resource path="res://Scripts/UISpt.gd" type="Script" id=3]
+[ext_resource path="res://Songs/GBJam songs/MainMenuSong.ogg" type="AudioStream" id=4]
+
+[sub_resource type="TileSet" id=1]
+0/name = "Floor gray.png 0"
+0/texture = ExtResource( 1 )
+0/tex_offset = Vector2( 0, 0 )
+0/modulate = Color( 1, 1, 1, 1 )
+0/region = Rect2( 0, 0, 16, 16 )
+0/tile_mode = 0
+0/occluder_offset = Vector2( 0, 0 )
+0/navigation_offset = Vector2( 0, 0 )
+0/shape_offset = Vector2( 0, 0 )
+0/shape_transform = Transform2D( 1, 0, 0, 1, 0, 0 )
+0/shape_one_way = false
+0/shape_one_way_margin = 0.0
+0/shapes = [  ]
+0/z_index = 0
+
+[sub_resource type="DynamicFont" id=2]
+size = 20
+outline_size = 2
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 2 )
+
+[sub_resource type="DynamicFont" id=3]
+size = 20
+outline_size = 2
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 2 )
+
+[sub_resource type="DynamicFont" id=4]
+size = 20
+outline_size = 2
+outline_color = Color( 0, 0, 0, 1 )
+font_data = ExtResource( 2 )
+
+[node name="UI" type="Control"]
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource( 3 )
+
+[node name="TileMap" type="TileMap" parent="."]
+tile_set = SubResource( 1 )
+cell_size = Vector2( 16, 16 )
+collision_layer = 0
+collision_mask = 0
+format = 1
+tile_data = PoolIntArray( 0, 0, 0, 1, 0, 0, 2, 0, 0, 3, 0, 0, 4, 0, 0, 5, 0, 0, 6, 0, 0, 7, 0, 0, 8, 0, 0, 9, 0, 0, 65536, 0, 0, 65537, 0, 0, 65538, 0, 0, 65539, 0, 0, 65540, 0, 0, 65541, 0, 0, 65542, 0, 0, 65543, 0, 0, 65544, 0, 0, 65545, 0, 0, 131072, 0, 0, 131073, 0, 0, 131074, 0, 0, 131075, 0, 0, 131076, 0, 0, 131077, 0, 0, 131078, 0, 0, 131079, 0, 0, 131080, 0, 0, 131081, 0, 0, 196608, 0, 0, 196609, 0, 0, 196610, 0, 0, 196611, 0, 0, 196612, 0, 0, 196613, 0, 0, 196614, 0, 0, 196615, 0, 0, 196616, 0, 0, 196617, 0, 0, 262144, 0, 0, 262145, 0, 0, 262146, 0, 0, 262147, 0, 0, 262148, 0, 0, 262149, 0, 0, 262150, 0, 0, 262151, 0, 0, 262152, 0, 0, 262153, 0, 0, 327680, 0, 0, 327681, 0, 0, 327682, 0, 0, 327683, 0, 0, 327684, 0, 0, 327685, 0, 0, 327686, 0, 0, 327687, 0, 0, 327688, 0, 0, 327689, 0, 0, 393216, 0, 0, 393217, 0, 0, 393218, 0, 0, 393219, 0, 0, 393220, 0, 0, 393221, 0, 0, 393222, 0, 0, 393223, 0, 0, 393224, 0, 0, 393225, 0, 0, 458752, 0, 0, 458753, 0, 0, 458754, 0, 0, 458755, 0, 0, 458756, 0, 0, 458757, 0, 0, 458758, 0, 0, 458759, 0, 0, 458760, 0, 0, 458761, 0, 0, 524288, 0, 0, 524289, 0, 0, 524290, 0, 0, 524291, 0, 0, 524292, 0, 0, 524293, 0, 0, 524294, 0, 0, 524295, 0, 0, 524296, 0, 0, 524297, 0, 0 )
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+margin_left = -50.0
+margin_top = -40.0
+margin_right = 44.0
+margin_bottom = 49.0
+
+[node name="Label" type="Label" parent="VBoxContainer"]
+margin_right = 99.0
+margin_bottom = 23.0
+custom_fonts/font = SubResource( 2 )
+text = "Space Run"
+align = 1
+
+[node name="Playbtn" type="Button" parent="VBoxContainer"]
+margin_top = 27.0
+margin_right = 99.0
+margin_bottom = 56.0
+focus_neighbour_top = NodePath("../Creditsbtn")
+focus_neighbour_bottom = NodePath("../Creditsbtn")
+custom_colors/font_color_focus = Color( 0.52549, 0.521569, 0.521569, 1 )
+custom_colors/font_color_hover = Color( 0.52549, 0.521569, 0.521569, 1 )
+custom_colors/font_color_pressed = Color( 0.254902, 0.254902, 0.254902, 1 )
+custom_fonts/font = SubResource( 3 )
+text = "Play"
+flat = true
+
+[node name="Creditsbtn" type="Button" parent="VBoxContainer"]
+margin_top = 60.0
+margin_right = 99.0
+margin_bottom = 89.0
+focus_neighbour_top = NodePath("../Playbtn")
+focus_neighbour_bottom = NodePath("../Playbtn")
+custom_colors/font_color_focus = Color( 0.52549, 0.521569, 0.521569, 1 )
+custom_colors/font_color_hover = Color( 0.52549, 0.521569, 0.521569, 1 )
+custom_colors/font_color_pressed = Color( 0.254902, 0.254902, 0.254902, 1 )
+custom_fonts/font = SubResource( 4 )
+text = "About"
+flat = true
+
+[node name="MainMenuSong" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource( 4 )
+
+[connection signal="pressed" from="VBoxContainer/Playbtn" to="." method="_on_Playbtn_pressed"]
+[connection signal="pressed" from="VBoxContainer/Creditsbtn" to="." method="_on_Creditsbtn_pressed"]
